@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReuScope: Auditing Data Reuse and Evaluation Sensitivity in Capsule Vision 2024</title>
+<meta name="description" content="ReuScope: Auditing Data Reuse and Evaluation Sensitivity in Capsule Vision 2024 — NeurIPS 2026, Evaluations and Datasets Track.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+        integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#1A1A1A; --muted:#707070; --rule:#D8D8D8; --faint:#F2F2F2;
+  --cream:#FCEFC9; --cream-edge:#DCC06A; --red:#E0412B; --blue:#2563EB; --blue-pale:#DCE7FD;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Noto Sans','Noto Sans KR',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 28px}
+a{color:var(--blue); text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- header ---------- */
+header{padding:56px 0 40px; text-align:center}
+.venue{
+  display:inline-block; margin-bottom:26px;
+  font-size:13px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--muted);
+}
+h1{
+  /* these two titles are long; 28ch keeps them to about three lines */
+  font-size:clamp(27px,3.5vw,42px); line-height:1.18; font-weight:800;
+  letter-spacing:-.018em; margin:0 auto 6px; max-width:28ch;
+}
+.authors{font-size:18px; line-height:2.1; margin:26px 0 6px}
+.authors a{color:var(--ink)}
+.authors a:hover{color:var(--blue)}
+.authors sup{font-size:.68em; font-weight:600; color:var(--muted); padding-left:1px}
+.affil{font-size:15px; color:var(--muted); margin:0 0 4px}
+.affil sup{font-size:.72em; font-weight:600}
+
+/* ---------- link buttons ---------- */
+.links{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:30px 0 0}
+.btn{
+  display:inline-flex; align-items:center; gap:9px;
+  padding:10px 19px; border:1px solid var(--ink); border-radius:999px;
+  font-size:15px; font-weight:600; color:var(--ink); background:var(--paper);
+  transition:background .14s ease,color .14s ease;
+}
+.btn:hover{background:var(--ink); color:var(--paper); text-decoration:none}
+.btn.cream{background:var(--cream); border-color:var(--cream-edge)}
+.btn.cream:hover{background:var(--ink); border-color:var(--ink)}
+.btn svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.9}
+
+/* ---------- sections ---------- */
+section{padding:60px 0}
+section + section{border-top:1px solid var(--rule)}
+.eyebrow{
+  font-size:12.5px; font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 12px;
+}
+h2{font-size:clamp(24px,3vw,33px); font-weight:800; letter-spacing:-.012em; margin:0 0 18px; max-width:24ch}
+h3{font-size:20px; font-weight:700; margin:34px 0 10px}
+p{margin:0 0 18px; max-width:72ch}
+.lead{font-size:19px; max-width:68ch}
+.muted{color:var(--muted)}
+
+/* ---------- figures ---------- */
+figure{margin:28px 0 0}
+figure img{width:100%; height:auto; display:block; border:1px solid var(--rule); border-radius:4px}
+figcaption{font-size:14.5px; color:var(--muted); margin-top:12px; max-width:80ch; line-height:1.6}
+figcaption b{color:var(--ink); font-weight:700}
+
+/* ---------- stat strip ---------- */
+.stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px;
+  background:var(--cream-edge); border:1px solid var(--cream-edge); border-radius:6px;
+  overflow:hidden; margin:26px 0 0;
+}
+.stat{background:var(--cream); padding:20px 18px; text-align:center}
+.stat b{display:block; font-size:30px; font-weight:800; letter-spacing:-.02em; line-height:1.1}
+.stat span{display:block; font-size:13.5px; color:#6b5c33; margin-top:5px}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto; margin:26px 0 0}
+table{border-collapse:collapse; width:100%; font-size:15.5px; font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px; text-align:left; border-bottom:1px solid var(--rule)}
+thead th{
+  font-size:12.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--muted); border-bottom:1.5px solid var(--ink); white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:1px solid var(--ink)}
+td.num,th.num{text-align:right; white-space:nowrap}
+.drop{color:var(--red); font-weight:600}
+.ref{color:var(--blue); font-weight:600}
+tr.hl td{background:var(--cream)}
+
+/* ---------- cards ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin:28px 0 0}
+.card{border:1px solid var(--rule); border-left:5px solid var(--ink); border-radius:4px; padding:22px 22px 20px}
+.card.accent{border-left-color:var(--red)}
+.card .n{font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.card.accent .n{color:var(--red)}
+.card h4{font-size:19px; font-weight:800; margin:6px 0 10px; letter-spacing:-.01em}
+.card p{font-size:15.5px; margin:0; color:#333}
+
+/* ---------- protocol steps ---------- */
+.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; margin:28px 0 0}
+.step{border-top:2px solid var(--ink); padding-top:14px}
+.step .n{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--paper);
+  font-size:14px; font-weight:700; margin-bottom:9px;
+}
+.step b{display:block; font-size:17px; font-weight:700; margin-bottom:5px}
+.step p{font-size:15px; margin:0; color:#444}
+
+/* ---------- callout ---------- */
+.callout{
+  background:var(--cream); border:1px solid var(--cream-edge); border-radius:6px;
+  padding:22px 24px; margin:28px 0 0;
+}
+.callout p{margin:0; max-width:none}
+.callout .k{color:var(--red); font-weight:700}
+
+/* ---------- code ---------- */
+pre{
+  background:var(--faint); border:1px solid var(--rule); border-radius:6px;
+  padding:18px 20px; overflow-x:auto; font-size:14px; line-height:1.6; margin:20px 0 0;
+}
+code{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace; font-size:.92em}
+p code,li code,td code{background:var(--faint); padding:2px 6px; border-radius:4px}
+
+/* ---------- contact ---------- */
+.contact{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin:26px 0 0}
+.person{border-top:2px solid var(--ink); padding-top:13px}
+.person b{display:block; font-size:16.5px; font-weight:700}
+.person .role{font-size:13px; color:var(--red); font-weight:600}
+.person .org{font-size:14px; color:var(--muted); margin-top:2px}
+.person a{font-size:14.5px; word-break:break-all}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule); padding:36px 0 56px; font-size:14.5px; color:var(--muted)}
+footer p{max-width:none; margin:0 0 8px}
+.logos{display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin:0 0 22px}
+.logos img{height:34px; width:auto; opacity:.82}
+
+ul{margin:0 0 18px; padding-left:22px; max-width:72ch}
+li{margin:0 0 7px}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:44px 0}
+  .wrap{padding:0 20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="venue">NeurIPS 2026 &nbsp;·&nbsp; Evaluations and Datasets Track</div>
+    <h1>ReuScope: Auditing Data Reuse and Evaluation Sensitivity in Capsule Vision 2024</h1>
+    <p class="authors">
+      <a href="mailto:eunseobchoi@gm.gist.ac.kr">Eunseob Choi</a><sup>1</sup>,
+      Kyeonghun Kim<sup>2</sup>,
+      Hyuk-Jae Lee<sup>3</sup>,
+      <a href="mailto:knj01@snu.ac.kr">Nam-Joon Kim</a><sup>3,&#9993;</sup>
+    </p>
+    <p class="affil">
+      <sup>1</sup> Gwangju Institute of Science and Technology &nbsp;·&nbsp;
+      <sup>2</sup> OUTTA &nbsp;·&nbsp;
+      <sup>3</sup> Seoul National University &nbsp;·&nbsp;
+      <sup>&#9993;</sup> Corresponding author
+    </p>
+    <div class="links">
+      <a class="btn cream" href="https://openreview.net/forum?id=69GCzBgr1S"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Paper (OpenReview)</a>
+      <a class="btn" href="assets/paper.pdf"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> PDF</a>
+      <a class="btn" href="https://github.com/imsilab/ReuScope"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg> Code</a>
+      <a class="btn" href="assets/poster.pdf"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg> Poster</a>
+      <a class="btn" href="https://github.com/imsilab/ReuScope/tree/main/data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg> Data</a>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="wrap">
+    <p class="eyebrow">Overview</p>
+    <h2>Observed reuse is not identified inflation</h2>
+    <p class="lead">Removing one source from the training pool flips the sign of the training
+       effect, depending on which validation population is scored. The same pair of models moves
+       <span class="drop">&minus;21.32&nbsp;pp</span> on the public validation split and
+       <span class="ref">+1.38&nbsp;pp</span> on the non-KVASIR split. Detecting reuse and
+       measuring its effect on a score are different tasks, and the second one needs matched
+       controls.</p>
+    <figure>
+      <img src="assets/figure1.png" alt="Data relationships, paired Full versus Removal training, three validation views and the per-view contrast">
+      <figcaption><b>Figure 1.</b> Data relationships (A) and paired Full vs. Removal training (B)
+        are scored on three validation views (C). The per-view contrast (D) measures sensitivity to
+        the evaluation population; it does not establish score inflation from reuse.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="case">
+  <div class="wrap">
+    <p class="eyebrow">Case study</p>
+    <h2>Capsule Vision 2024</h2>
+    <p>The challenge release combines frames from four sources into one training and validation
+       pool. Most of the validation split comes from a single source, which is what makes the
+       choice of evaluation population consequential.</p>
+    <div class="stats">
+      <div class="stat"><b>37,607</b><span>training rows</span></div>
+      <div class="stat"><b>16,132</b><span>validation rows</span></div>
+      <div class="stat"><b>71.8%</b><span>of validation from KVASIR</span></div>
+      <div class="stat"><b>4,385</b><span>official test images</span></div>
+    </div>
+    <p class="muted" style="margin-top:18px">Four sources (KVASIR-Capsule, SEE-AI, KID, AIIMS)
+       across ten classes. <b>Setup:</b> DINOv2-L/14 with rank-8 LoRA, ten paired seeds,
+       BA = mean class recall.</p>
+  </div>
+</section>
+
+<section id="reuse">
+  <div class="wrap">
+    <p class="eyebrow">Diagnostics</p>
+    <h2>Reuse crosses the split</h2>
+    <p>Capsule frames neighbouring in a video can be near-identical, so a new filename does not
+       mean a new image. Byte identity, shared video prefixes and perceptual hashing each find
+       material that spans the training and validation splits — and each counts it differently.</p>
+    <div class="stats">
+      <div class="stat"><b>216</b><span>byte-identical groups cross train &rarr; val</span></div>
+      <div class="stat"><b>177</b><span>SEE-AI groups with disjoint labels</span></div>
+      <div class="stat"><b>41 / 41</b><span>KVASIR videos in both splits</span></div>
+    </div>
+    <p style="margin-top:18px">45 of the 216 groups are missed by filename-only checks, and the
+       median frame gap to training is 1. Exact pHash links <b>1,381 of 11,581</b> KVASIR
+       validation rows (11.92%) to training. Thresholds here are screening rules, not calibrated
+       duplicate classifiers.</p>
+    <figure>
+      <img src="assets/figure2.png" alt="Byte-identity groups by source and KVASIR video sharing across splits">
+      <figcaption><b>Figure 2.</b> Byte-identity groups by source (a) and KVASIR video sharing (b).</figcaption>
+    </figure>
+    <h3>Matching rules count differently</h3>
+    <p>At NCC &ge; 0.99 the same cohort yields <b>540</b> rows when one counterpart is chosen and
+       <b>799</b> rows when any counterpart is allowed. The gap is the rule, not the data.</p>
+    <ul>
+      <li><b>ChestX-ray14:</b> no identifier overlap between 86,524 train/val and 25,596 test
+          files, including patient prefixes.</li>
+      <li><b>ISIC 2019:</b> rules disagree — a joint hash rule gives 67 candidates against 3 for
+          the sum rule; 2 pass NCC &ge; 0.99.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="reversal">
+  <div class="wrap">
+    <p class="eyebrow">Matched controls</p>
+    <h2>The comparison reverses</h2>
+    <p>Each row is a paired contrast in balanced accuracy, scored twice: once on the public
+       validation split and once on the non-KVASIR split. The sign changes in every case.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Contrast (&Delta;BA, pp)</th><th class="num">Public</th><th class="num">Non-KVASIR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Removal &minus; Full</td><td class="num drop">&minus;21.32</td><td class="num ref">+1.38</td></tr>
+          <tr><td>Source-only &minus; Random</td><td class="num drop">&minus;16.82</td><td class="num ref">+6.24</td></tr>
+          <tr><td>66 Ulcer swaps (A &minus; Comp)</td><td class="num drop">&minus;6.90</td><td class="num ref">+9.78</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:14px">Size, update count and class counts do not explain the
+       reversal; it also holds for a frozen ResNet-50 and ConvNeXt-Tiny. A third view,
+       internal-filtered (4,326 rows), gives <b>+0.51&nbsp;pp</b> with a 95% paired-<i>t</i>
+       interval of [&minus;0.43, +1.45] that includes zero.</p>
+    <figure>
+      <img src="assets/figure3.png" alt="Ten-seed mean balanced accuracy of the same Full and Removal models per validation view">
+      <figcaption><b>Figure 3.</b> Ten-seed mean BA of the same Full and Removal models per view.
+        On public validation the pair runs 82.53 &rarr; 61.20; on non-KVASIR it runs
+        74.48 &rarr; 75.86. The public drop measures sensitivity to source removal, not
+        leakage-induced inflation.</figcaption>
+    </figure>
+    <div class="callout">
+      <p><span class="k">Downstream:</span> re-scoring the 24 public challenge entries on
+         non-KVASIR changes the rank of <b>19 of 24</b>, with Spearman
+         $\rho$ falling 0.557 &rarr; 0.459.</p>
+    </div>
+  </div>
+</section>
+
+<section id="protocol">
+  <div class="wrap">
+    <p class="eyebrow">The ReuScope protocol</p>
+    <h2>Four steps between a measurement and a claim</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Boundary</b>
+        <p>Fix the release, the populations, the permitted information and the claim being made.</p></div>
+      <div class="step"><div class="n">2</div><b>Relationships</b>
+        <p>Measure bytes, shared identifiers and similarity, each reported with its denominator.</p></div>
+      <div class="step"><div class="n">3</div><b>Comparisons</b>
+        <p>Score matched pools on several evaluation views, not on one.</p></div>
+      <div class="step"><div class="n">4</div><b>Report</b>
+        <p>State the population, the class support and the uncertainty unit. Zero is not missing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <p class="eyebrow">So what</p>
+    <h2>What to take away</h2>
+    <div class="cards">
+      <div class="card accent">
+        <div class="n">Finding 1</div>
+        <h4>Reuse &ne; inflation</h4>
+        <p>A &minus;21&nbsp;pp drop on public validation becomes +1.4&nbsp;pp elsewhere. The drop
+           measures sensitivity to source removal, not leakage-induced inflation.</p>
+      </div>
+      <div class="card">
+        <div class="n">Finding 2</div>
+        <h4>Score every change on several views</h4>
+        <p>A training change evaluated on one population cannot be separated from the population
+           itself. Matched controls make the two separable.</p>
+      </div>
+      <div class="card">
+        <div class="n">Finding 3</div>
+        <h4>State the population for each claim</h4>
+        <p>Population, class support and uncertainty unit belong with the number, not in an
+           appendix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="repro">
+  <div class="wrap">
+    <p class="eyebrow">Data &amp; reproduction</p>
+    <h2>Replay the results on a laptop</h2>
+    <p><code>replay.py</code> reads the retained records in <code>data/results</code>. It runs on
+       CPU without images, model weights or network access, and checks retained numerical targets
+       at full precision.</p>
+<pre><code>git clone https://github.com/imsilab/ReuScope.git
+cd ReuScope
+pip install -r requirements.txt
+python replay.py --output replay.json</code></pre>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Evidence</th><th>What replay computes</th></tr></thead>
+        <tbody>
+          <tr><td>Ordered primary pools, evaluation views, local-removal lists</td>
+              <td>Pool/view counts and local evaluation alignment</td></tr>
+          <tr><td>Byte-identity, video-prefix, hash and pair measurements</td>
+              <td>Cross-split counts and SSIM summaries with joint-prefix intervals</td></tr>
+          <tr><td>110 primary and 60 CNN runs</td>
+              <td>Main means and reported paired training contrasts (Table 1a–b)</td></tr>
+          <tr><td>30 official-test runs</td>
+              <td>BA and accuracy from counts; mean AUC and combined score (Table 1c)</td></tr>
+          <tr><td>24 public entries across three views</td>
+              <td>Primary and 19-entry sensitivity cohort changes (Table 1d)</td></tr>
+          <tr><td>47,040 local prediction rows</td>
+              <td>Absolute endpoints, difference-in-differences, paired intervals (Tables 1e, 2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Going further</h3>
+    <ul>
+      <li><code>recompute.py</code> rescores the 230 saved prediction arrays of the 110 primary and
+          60 CNN fits in <code>data/predictions</code> (127&nbsp;MB).</li>
+      <li><code>rescore.py</code> rescores the public submission workbooks from the
+          <a href="https://github.com/palaxydf/Capsule-Vision-2024-Challenge">challenge repository</a>
+          at a fixed revision.</li>
+      <li><code>kvasir_splits.py</code> rechecks the official Kvasir-Capsule lists.</li>
+      <li><code>training/</code> holds the code of the primary, local-removal, CNN and official-test
+          runs, plus the recorded GPU environment.</li>
+    </ul>
+    <h3>Data and licences</h3>
+    <p>Original images come from the
+       <a href="https://figshare.com/articles/dataset/Training_and_Validation_Dataset_of_Capsule_Vision_2024_Challenge/26403469/3">CV2024 training/validation release</a>,
+       the <a href="https://figshare.com/articles/dataset/Testing_Dataset_of_Capsule_Vision_2024_Challenge/27200664/4">official-test release</a>
+       and <a href="https://doi.org/10.17605/OSF.IO/DV2AG">Kvasir-Capsule</a>. No medical images,
+       patient identifiers or model weights are redistributed. Author-written code is MIT;
+       author-created measurements and derived results in <code>data/</code> are CC BY 4.0.
+       <code>croissant.json</code> describes every file with its SHA-256.</p>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap">
+    <p class="eyebrow">Citation</p>
+    <h2>BibTeX</h2>
+<pre><code>@inproceedings{choi2026reuscope,
+  title     = {ReuScope: Auditing Data Reuse and Evaluation Sensitivity in Capsule Vision 2024},
+  author    = {Choi, Eunseob and Kim, Kyeonghun and Lee, Hyuk-Jae and Kim, Nam-Joon},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  note      = {NeurIPS 2026 Evaluations and Datasets Track},
+  url       = {https://openreview.net/forum?id=69GCzBgr1S}
+}</code></pre>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Who to write to</h2>
+    <div class="contact">
+      <div class="person">
+        <b>Eunseob Choi</b>
+        <div class="role">First author</div>
+        <div class="org">Gwangju Institute of Science and Technology</div>
+        <a href="mailto:eunseobchoi@gm.gist.ac.kr">eunseobchoi@gm.gist.ac.kr</a>
+      </div>
+      <div class="person">
+        <b>Kyeonghun Kim</b>
+        <div class="org">OUTTA</div>
+      </div>
+      <div class="person">
+        <b>Hyuk-Jae Lee</b>
+        <div class="org">Seoul National University</div>
+      </div>
+      <div class="person">
+        <b>Nam-Joon Kim</b>
+        <div class="role">Corresponding author</div>
+        <div class="org">Seoul National University</div>
+        <a href="mailto:knj01@snu.ac.kr">knj01@snu.ac.kr</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logos">
+      <img src="assets/snu.png" alt="Seoul National University">
+      <img src="assets/outta.png" alt="OUTTA">
+    </div>
+    <p>Supported by the Artificial Intelligence Industrial Convergence Cluster Development Project
+       funded by the Ministry of Science and ICT (MSIT, Korea) and Gwangju Metropolitan City, and by
+       the IITP AI Semiconductor Program and the ANCHOR Program
+       (IITP-2023-RS-2023-00256081; 2026-ANCHOR-01-110).</p>
+    <p><a href="https://github.com/imsilab/ReuScope">github.com/imsilab/ReuScope</a>
+       &nbsp;·&nbsp; NeurIPS 2026, Evaluations and Datasets Track
+       &nbsp;·&nbsp; IMSI Lab, Seoul National University</p>
+  </div>
+</footer>
+
+</body>
+</html>

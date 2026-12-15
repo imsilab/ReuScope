@@ -19,6 +19,11 @@ and evaluation populations. This repository provides the audit code, training an
 inference code for the primary, local-removal, CNN and official-test models, and
 the numerical evidence behind the paper's results in [`data/`](data/).
 
+**Project page:** <https://imsilab.github.io/ReuScope/>
+
+This is the IMSI Lab copy of the NeurIPS 2026 release.  The original repository is
+<https://github.com/eunseobchoi/ReuScope>.
+
 ## Replay the results
 
 Use Python 3.12. From the repository root:

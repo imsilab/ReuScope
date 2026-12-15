@@ -14,6 +14,8 @@
 !/submissions.json
 !/kvasir_splits.py
 !/croissant.json
+!/docs/
+!/docs/**
 !/data/
 !/data/**
 !/training/
